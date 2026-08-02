@@ -39,12 +39,66 @@ class Recommender:
         self.songs = songs
 
     def recommend(self, user: UserProfile, k: int = 5) -> List[Song]:
-        # TODO: Implement recommendation logic
-        return self.songs[:k]
+        if k <= 0 or not self.songs:
+            return []
+
+        user_prefs = {
+            "favorite_genre": user.favorite_genre,
+            "favorite_mood": user.favorite_mood,
+            "target_energy": user.target_energy,
+            "likes_acoustic": user.likes_acoustic,
+        }
+
+        scored_songs = []
+
+        for song in self.songs:
+            song_data = {
+                "id": song.id,
+                "title": song.title,
+                "artist": song.artist,
+                "genre": song.genre,
+                "mood": song.mood,
+                "energy": song.energy,
+                "tempo_bpm": song.tempo_bpm,
+                "valence": song.valence,
+                "danceability": song.danceability,
+                "acousticness": song.acousticness,
+            }
+            score, _ = score_song(user_prefs, song_data)
+            scored_songs.append((song, score))
+
+        scored_songs.sort(key=lambda item: item[1], reverse=True)
+        return [song for song, _ in scored_songs[:k]]
 
     def explain_recommendation(self, user: UserProfile, song: Song) -> str:
-        # TODO: Implement explanation logic
-        return "Explanation placeholder"
+        user_prefs = {
+            "favorite_genre": user.favorite_genre,
+            "favorite_mood": user.favorite_mood,
+            "target_energy": user.target_energy,
+            "likes_acoustic": user.likes_acoustic,
+        }
+
+        song_data = {
+            "id": song.id,
+            "title": song.title,
+            "artist": song.artist,
+            "genre": song.genre,
+            "mood": song.mood,
+            "energy": song.energy,
+            "tempo_bpm": song.tempo_bpm,
+            "valence": song.valence,
+            "danceability": song.danceability,
+            "acousticness": song.acousticness,
+        }
+
+        score, reasons = score_song(user_prefs, song_data)
+
+        return (
+            f"Recommended '{song.title}' by {song.artist} "
+            f"with a match score of {score:.1f} because it "
+            + ", ".join(reasons)
+            + "."
+        )
 
 def load_songs(csv_path: str) -> List[Dict]:
     """Reads a CSV file of songs and returns them as a list of dicts with typed fields."""
