@@ -26,8 +26,6 @@ confidence rating and any issues in the case of a low confidence issuance. This 
 print statement below the printed ranking for human review. 
 
 ## Setup Instructions
-## Getting Started
-
 ### Setup
 
 1. Create a virtual environment (optional but recommended):
@@ -54,7 +52,7 @@ python -m src.main
 Run the starter tests with:
 
 ```bash
-pytest
+python -m pytest -v tests/test_recommender.py
 ```
 
 You can add more tests in `tests/test_recommender.py`.
@@ -244,3 +242,19 @@ Recommendation Confidence
    reliability and confidence checking as it is a prior step in the process.
 
    ## Testing Summary
+
+  The testing process showed that the original recommendation logic worked reliably for strong 
+  preference matches, especially when songs aligned clearly with the user’s target genre and 
+  mood. The added reliability tests also confirmed that the confidence assessor could 
+  distinguish between strong, weak, empty, and low-diversity recommendation sets, which made 
+  the system more transparent and easier to evaluate. What did not work as well was the 
+  consistency of lower-ranked recommendations, since exact genre and mood matching still 
+  dominates the scoring system and can leave later results feeling less relevant. Overall, I 
+  learned that adding a reliability layer does not fix the underlying ranking logic by itself, 
+  but it does make the system more honest about when its outputs are trustworthy and when they 
+  should be treated more cautiously.
+
+  ## Reflection
+  In terms of AI in both aspects of LLM-assisted development and the addition of the reliability
+  and confidence checker/harness, it is still on the user to verify the information given and 
+  ensure that the information matches what is shown. As much as the system is automated or  scored it still doesn't replace the judgement and responsibility of the user 
