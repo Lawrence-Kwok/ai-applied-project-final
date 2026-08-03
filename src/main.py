@@ -33,7 +33,6 @@ user_profiles = {
     },
 }
 
-
 def print_recommendations(
     profile_name: str,
     user_prefs: dict,

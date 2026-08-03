@@ -1,0 +1,13 @@
+flowchart TD
+    A[User Profile Input] --> B[Main Runner<br/>src/main.py]
+    C[Song Catalog<br/>data/songs.csv] --> D[Song Loader<br/>load_songs()]
+    D --> B
+    B --> E[Recommendation Engine<br/>recommend_songs()]
+    E --> F[Top-K Ranked Songs + Reasons]
+    F --> G[Reliability Assessor<br/>assess_recommendation_confidence()]
+    G --> H[Confidence Score<br/>Level + Warning Flags]
+    F --> I[Recommendation Output]
+    H --> I
+    J[Pytest Test Suite<br/>tests/test_recommender.py] --> E
+    J --> G
+    K[Human Review / README Evidence] --> I
