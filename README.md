@@ -60,7 +60,7 @@ You can add more tests in `tests/test_recommender.py`.
 ---
 
 ## Sample Recommendation Output
-
+```text
 Top recommendations for 'High-Energy Pop':
 
 ============================================================
@@ -228,38 +228,38 @@ Recommendation Confidence
    - Average score across recommendations is relatively low.
    - Multiple recommendations align with key user preferences.
    - Results show at least some artist diversity.
+```
+## Design Decisions
 
-   ## Design Decisions
+In terms of determining enhancements and trade-offs, the current state of the
+reliability testing and confidence checker was made as an second phase evaluation rather
+than something that was embedded into the original workflow, as seen by the system
+diagram where the reliability and confidence check happens after the original 
+recommendation has been completed. This helps to preserve the original logic of the 
+system and becomes a modular add-on rather than mix the logic, which can force the 
+original functionality of the system to be altered if so. As a result, the downside
+is that it currently has no method of influencing the recommendations made prior to the
+reliability and confidence checking as it is a prior step in the process.
 
-   In terms of determining enhancements and trade-offs, the current state of the
-   reliability testing and confidence checker was made as an second phase evaluation rather
-   than something that was embedded into the original workflow, as seen by the system
-   diagram where the reliability and confidence check happens after the original 
-   recommendation has been completed. This helps to preserve the original logic of the 
-   system and becomes a modular add-on rather than mix the logic, which can force the 
-   original functionality of the system to be altered if so. As a result, the downside
-   is that it currently has no method of influencing the recommendations made prior to the
-   reliability and confidence checking as it is a prior step in the process.
+## Testing Summary
 
-   ## Testing Summary
+The testing process showed that the original recommendation logic worked reliably for strong 
+preference matches, especially when songs aligned clearly with the user’s target genre and 
+mood. The added reliability tests also confirmed that the confidence assessor could 
+distinguish between strong, weak, empty, and low-diversity recommendation sets, which made 
+the system more transparent and easier to evaluate. What did not work as well was the 
+consistency of lower-ranked recommendations, since exact genre and mood matching still 
+dominates the scoring system and can leave later results feeling less relevant. Overall, I 
+learned that adding a reliability layer does not fix the underlying ranking logic by itself, 
+but it does make the system more honest about when its outputs are trustworthy and when they 
+should be treated more cautiously.
 
-  The testing process showed that the original recommendation logic worked reliably for strong 
-  preference matches, especially when songs aligned clearly with the user’s target genre and 
-  mood. The added reliability tests also confirmed that the confidence assessor could 
-  distinguish between strong, weak, empty, and low-diversity recommendation sets, which made 
-  the system more transparent and easier to evaluate. What did not work as well was the 
-  consistency of lower-ranked recommendations, since exact genre and mood matching still 
-  dominates the scoring system and can leave later results feeling less relevant. Overall, I 
-  learned that adding a reliability layer does not fix the underlying ranking logic by itself, 
-  but it does make the system more honest about when its outputs are trustworthy and when they 
-  should be treated more cautiously.
-
-  ## Reflection
-  In terms of AI in both aspects of LLM-assisted development and the addition of the reliability
-  and confidence checker/harness, it is still on the user to verify the information given and 
-  ensure that the information matches what is shown. As much as the system is automated or   
-  scored it still doesn't replace the judgement and responsibility of the user to verify that
-  what is being suggested is the optimal or good enough solution to implement, and to course 
-  correct the behavior in so. As with ongoing AI usage, its also good to recognize situations
-  when giving it certain sizes of context and what kinds of context is good, in order to get 
-  more accurate responses as well as conserving your usage wisely. 
+## Reflection
+In terms of AI in both aspects of LLM-assisted development and the addition of the reliability
+and confidence checker/harness, it is still on the user to verify the information given and 
+ensure that the information matches what is shown. As much as the system is automated or   
+scored it still doesn't replace the judgement and responsibility of the user to verify that
+what is being suggested is the optimal or good enough solution to implement, and to course 
+correct the behavior in so. As with ongoing AI usage, its also good to recognize situations
+when giving it certain sizes of context and what kinds of context is good, in order to get 
+more accurate responses as well as conserving your usage wisely. 
