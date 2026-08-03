@@ -10,7 +10,7 @@ You will implement the functions in recommender.py:
 """
 
 from src.recommender import load_songs, recommend_songs
-
+from reliability.recommendation_assessor import assess_recommendation_confidence
 
 user_profiles = {
     "High-Energy Pop": {
@@ -34,8 +34,15 @@ user_profiles = {
 }
 
 
-def print_recommendations(profile_name: str, user_prefs: dict, songs: list, k: int = 5) -> None:
+def print_recommendations(
+    profile_name: str,
+    user_prefs: dict,
+    songs: list,
+    k: int = 5,
+    show_confidence: bool = True,
+) -> None:
     recommendations = recommend_songs(user_prefs, songs, k=k)
+    assessment = assess_recommendation_confidence(user_prefs, recommendations)
 
     print(f"\nTop recommendations for '{profile_name}':\n")
     print("=" * 60)
@@ -53,6 +60,17 @@ def print_recommendations(profile_name: str, user_prefs: dict, songs: list, k: i
             print(f"   - {reason}")
 
         print("-" * 60)
+
+    if show_confidence and assessment is not None:
+        print("Recommendation Confidence")
+        print(f"   Score   : {assessment['confidence']:.2f}")
+        print(f"   Level   : {assessment['level']}")
+        print(f"   Warning : {assessment['should_warn']}")
+
+        for reason in assessment["reasons"]:
+            print(f"   - {reason}")
+
+    print("=" * 60)
 
 
 def main() -> None:
