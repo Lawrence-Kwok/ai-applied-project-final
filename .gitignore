@@ -13,3 +13,8 @@ venv/
 
 # Pytest cache
 .pytest_cache/
+
+# example projects used as reference
+BugHound/
+Docubot/
+
