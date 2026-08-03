@@ -66,12 +66,18 @@ all queries, but hadn't been considered outside of the original starting categor
 
 ## 9. Personal Reflection  
 
-Working through the recommender system, I learned alot about how its an 
-evaluation system that is aimed at finding the best statistical matches for   
-the users inputted profile or preferences. I find it particularly interesting
-that the way you assign weights or add/remove the parameters can greatly 
-enhance or destroy the accuracy or expected results of the outputs. This  
-makes me think back to how llms work, where they operate on a similar  
-principle with next token generation and evaluating the output generation 
-via a weighted model as well. In terms of thinking about music recommendation
-applications, its both fascinating and scary how much user data they're  collecting in order to facilitate the personalization.
+As mentioned in the prior steps, the limitations and biases haven't changed with the initial
+implementation, as the current update to the work only improves upon the transparency of the 
+confidence in the reliability and accuracy of the system in relation to the results. Currently
+it has a low likelyhood to be abused or misused as the system is very self contained and
+focused; there is no LLM plug-in; rather its a deterministic scoring system with the added
+change of the post generation confidence/reliability harness to check the results if the user
+chooses to. In terms of checking the reliability and results, I'm surprised it passes the tests
+given for diversity, but I may need to add more to the list of songs as its still sparse as of 
+the time of implementation. In terms of collaboration with AI, I used it as a springboard for
+the shape of the work I can do and choose the recommendation or give suggestions to alter the 
+reponse until it matches the expected outcome. The LLM gave helpful responses to critic if the 
+requirements are met or what missing parts I haven't implemented, but when coming to code 
+generation for the features, I often had to point it towards to the appropriate file or 
+manually create the file as it tends to put the implementation all into existing files rather 
+than a more modular approach in breaking up the system for readability. 

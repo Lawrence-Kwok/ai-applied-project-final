@@ -257,4 +257,9 @@ Recommendation Confidence
   ## Reflection
   In terms of AI in both aspects of LLM-assisted development and the addition of the reliability
   and confidence checker/harness, it is still on the user to verify the information given and 
-  ensure that the information matches what is shown. As much as the system is automated or  scored it still doesn't replace the judgement and responsibility of the user 
+  ensure that the information matches what is shown. As much as the system is automated or   
+  scored it still doesn't replace the judgement and responsibility of the user to verify that
+  what is being suggested is the optimal or good enough solution to implement, and to course 
+  correct the behavior in so. As with ongoing AI usage, its also good to recognize situations
+  when giving it certain sizes of context and what kinds of context is good, in order to get 
+  more accurate responses as well as conserving your usage wisely. 
