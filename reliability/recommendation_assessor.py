@@ -64,9 +64,10 @@ def assess_recommendation_confidence(
         confidence += 0.20
         reasons.append("Results show at least some artist diversity.")
     else:
+        confidence -= 0.10
         reasons.append("Results are dominated by one artist.")
 
-    confidence = min(confidence, 1.0)
+    confidence = max(0.0, min(confidence, 1.0))
 
     if confidence >= 0.75:
         level = "high"
