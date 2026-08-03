@@ -69,7 +69,7 @@ huge impact of their weight in the system which is very binary in terms of scori
 
 In the 2.0 version, it doesn't affect the initial ranking which remains unchanged, however it
 adds an additional step in the process for checking if its a good output or not which might need
-some further tuning to excacerbate the impact of having only a singular artist. It a
+some further tuning to excacerbate the impact of having only a singular artist.
 
 ## 8. Future Work  
 
